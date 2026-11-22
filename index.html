@@ -157,6 +157,15 @@
       font-weight: 600;
     }
 
+    .cap-hint {
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+      font-size: 0.82rem;
+      color: var(--muted);
+      text-align: center;
+    }
+
     /* Seções */
     section {
       margin-top: 32px;
@@ -284,6 +293,13 @@
       border: 1px solid var(--border);
     }
 
+    .stage-title {
+      font-weight: 800;
+      color: var(--primary-dark);
+      margin-bottom: 8px;
+      font-size: 0.95rem;
+    }
+
     .receipt-row {
       display: flex;
       justify-content: space-between;
@@ -292,21 +308,40 @@
       font-size: 0.9rem;
     }
 
-    .receipt-row:last-child {
+    .receipt-row.subtotal {
       border-bottom: none;
       font-weight: 800;
       color: var(--secondary);
       padding-top: 12px;
-      font-size: 1rem;
+      font-size: 0.98rem;
     }
 
-    .phase2-note {
-      margin-top: 12px;
+    .phase2-box {
+      margin-top: 16px;
       background: #FFF7E6;
+      border-radius: 14px;
+      padding: 14px;
+      font-size: 0.86rem;
+      color: #6B5018;
+    }
+
+    .phase2-box ul {
+      padding-left: 18px;
+      margin: 6px 0 8px;
+    }
+
+    .total-cap-box {
+      margin-top: 14px;
+      background: #F4F9F6;
+      border: 1px solid #D6EADF;
       border-radius: 12px;
-      padding: 12px;
-      font-size: 0.85rem;
-      color: #7A5C1E;
+      padding: 12px 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 800;
+      color: var(--secondary);
+      font-size: 0.95rem;
     }
 
     /* Modal Pix */
@@ -426,7 +461,7 @@
           <div class="raised-value" id="raisedText">R$ 0,00</div>
         </div>
         <div class="goal-info">
-          Meta Fase 1 (Urgência)
+          Meta Etapa 1 (Urgência)
           <strong id="goalText">R$ 1.225,65</strong>
         </div>
       </div>
@@ -437,6 +472,9 @@
         <span id="percentText">0% alcançado</span>
         <span id="donorsText">0 apoios recebidos</span>
       </div>
+      <div class="cap-hint">
+        Campanha fechada em 2 etapas (teto máximo total de <strong>R$ 2.085,65</strong> — veja o detalhamento abaixo).
+      </div>
     </div>
 
     <!-- História -->
@@ -445,7 +483,7 @@
       <div class="story-box">
         <p>Em maio nós resgatamos dois irmãos, o Tunico e o Tinoco, que testaram positivo para FeLV (a leucemia felina). Por conta disso ninguém quis adotá-los, e como já tínhamos três gatos, acabamos ficando com os dois para não separar a dupla. Eles viraram a alegria aqui de casa, especialmente o Tinoco, nosso Titi, que é o nosso grudinho.</p>
         <p>Essa semana o Titi começou a ter dificuldade para fazer xixi e precisou ser internado às pressas aqui em Ceará-Mirim por causa de uma <strong>obstrução urinária com muitos microcálculos</strong>. Como ele tem FeLV e está bem inflamado, precisou passar por desobstrução e segue internado recebendo medicação controlada.</p>
-        <p>Para caber no que conseguimos movimentar agora, dividimos o tratamento em duas fases. A Fase 1 cobre a urgência da internação, exames renais e remédios. Se passarmos dela, conseguimos custear também o ultrassom completo.</p>
+        <p>Para sermos 100% transparentes desde o início, fechamos a campanha em <strong>apenas duas etapas</strong>: a <strong>Etapa 1 (R$ 1.225,65)</strong> cobre a urgência imediata de hoje, e a <strong>Etapa 2 (teto fixo de R$ 860,00)</strong> ajuda com o ultrassom, exames e remédios da alta. Se o custo final passar disso, nós assumimos o restante e prestamos conta de todas as notas aqui.</p>
         
         <div class="gallery">
           <img src="foto2.png" alt="Titi e Ana Cecilia">
@@ -532,7 +570,10 @@
     <!-- Prestação de Contas -->
     <section>
       <h2>Transparência e Orçamento</h2>
+      <p class="shop-intro">A campanha tem início, meio e fim definidos em duas etapas abaixo, sem novas metas depois disso.</p>
+
       <div class="receipt-box">
+        <div class="stage-title">📌 ETAPA 1 — Urgência e Internação (Nota fechada)</div>
         <div class="receipt-row"><span>Desobstrução urinária</span><span>R$ 300,00</span></div>
         <div class="receipt-row"><span>Painel básico (Hemograma e função renal)</span><span>R$ 280,00</span></div>
         <div class="receipt-row"><span>Protetor da bexiga (Cistimicin 10)</span><span>R$ 155,65</span></div>
@@ -542,9 +583,22 @@
         <div class="receipt-row"><span>Antibiótico (2 doses Ceftriaxona)</span><span>R$ 50,00</span></div>
         <div class="receipt-row"><span>Analgésico (2 doses Dipirona)</span><span>R$ 50,00</span></div>
         <div class="receipt-row"><span>Anti-inflamatório (2 doses Meloxicam)</span><span>R$ 50,00</span></div>
-        <div class="receipt-row"><span>Total Fase 1 (Nota atual)</span><span>R$ 1.225,65</span></div>
-        <div class="phase2-note">
-          <strong>Sobre a Fase 2 (até R$ 1.930,00):</strong> Caso as doações ultrapassem o valor da nota atual, o excedente será usado para realizar o ultrassom e exames complementares dos microcálculos.
+        <div class="receipt-row subtotal"><span>Subtotal Etapa 1</span><span>R$ 1.225,65</span></div>
+
+        <div class="phase2-box">
+          <div style="font-weight: 800; margin-bottom: 4px; font-size: 0.92rem;">🔍 ETAPA 2 — Pós-alta e Exames (Teto fixo de R$ 860,00)</div>
+          <p>Caso as doações ultrapassem a Etapa 1, o excedente será usado até esse limite para ajudar com:</p>
+          <ul>
+            <li>Ultrassom abdominal (avaliação dos microcálculos)</li>
+            <li>Exames complementares de urina e sangue</li>
+            <li>Medicação prescrita para o tratamento em casa</li>
+          </ul>
+          <p><strong>Compromisso de transparência:</strong> esse valor é o teto máximo da campanha. Se o tratamento final custar mais do que isso, nós arcamos com a diferença e publicamos todas as notas fiscais da clínica.</p>
+        </div>
+
+        <div class="total-cap-box">
+          <span>Teto máximo total (Etapas 1 + 2)</span>
+          <span>R$ 2.085,65</span>
         </div>
       </div>
     </section>
