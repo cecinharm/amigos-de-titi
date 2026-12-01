@@ -99,6 +99,19 @@
       border: 1px solid var(--border);
     }
 
+    .stage1-banner {
+      background: #E8F5EE;
+      color: #2E6B4E;
+      border: 1px solid #C6E6D5;
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      text-align: center;
+      margin-bottom: 16px;
+      line-height: 1.35;
+    }
+
     .stats-row {
       display: flex;
       justify-content: space-between;
@@ -295,7 +308,7 @@
 
     .stage-title {
       font-weight: 800;
-      color: var(--primary-dark);
+      color: #2E6B4E;
       margin-bottom: 8px;
       font-size: 0.95rem;
     }
@@ -443,9 +456,9 @@
 
   <header>
     <div class="container">
-      <span class="badge">🐾 Corrente do Bem</span>
+      <span class="badge">🐾 Etapa 2 em andamento</span>
       <h1>Amigos do Titi</h1>
-      <p class="subtitle">Ajude o Tinoco, nosso grudinho, a vencer uma obstrução urinária e voltar logo pra casa</p>
+      <p class="subtitle">Batemos a Etapa 1! Agora falta pouco pra concluir a Etapa 2 com o ultrassom, remédios e ração especial dele</p>
       <div class="hero-wrap">
         <img src="foto3.jpg" alt="Tinoco mostrando a língua" class="hero-img">
       </div>
@@ -455,14 +468,17 @@
   <main class="container">
     <!-- Barra de Progresso -->
     <div class="progress-card">
+      <div class="stage1-banner">
+        🎉 Eba! A Etapa 1 (R$ 1.225,65) já foi alcançada! Agora falta concluir a Etapa 2 para fechar o tratamento.
+      </div>
       <div class="stats-row">
         <div>
           <div class="raised-label">Arrecadado até agora</div>
           <div class="raised-value" id="raisedText">R$ 0,00</div>
         </div>
         <div class="goal-info">
-          Meta Etapa 1 (Urgência)
-          <strong id="goalText">R$ 1.225,65</strong>
+          Meta Total (Etapas 1 e 2)
+          <strong id="goalText">R$ 2.085,65</strong>
         </div>
       </div>
       <div class="bar-bg">
@@ -472,8 +488,8 @@
         <span id="percentText">0% alcançado</span>
         <span id="donorsText">0 apoios recebidos</span>
       </div>
-      <div class="cap-hint">
-        Campanha fechada em 2 etapas (teto máximo total de <strong>R$ 2.085,65</strong> — veja o detalhamento abaixo).
+      <div class="cap-hint" id="remainingHint">
+        Calculando quanto falta para fechar a Etapa 2...
       </div>
     </div>
 
@@ -482,8 +498,8 @@
       <h2>Quem é o Titi?</h2>
       <div class="story-box">
         <p>Em maio nós resgatamos dois irmãos, o Tunico e o Tinoco, que testaram positivo para FeLV (a leucemia felina). Por conta disso ninguém quis adotá-los, e como já tínhamos três gatos, acabamos ficando com os dois para não separar a dupla. Eles viraram a alegria aqui de casa, especialmente o Tinoco, nosso Titi, que é o nosso grudinho.</p>
-        <p>Essa semana o Titi começou a ter dificuldade para fazer xixi e precisou ser internado às pressas aqui em Ceará-Mirim por causa de uma <strong>obstrução urinária com muitos microcálculos</strong>. Como ele tem FeLV e está bem inflamado, precisou passar por desobstrução e segue internado recebendo medicação controlada.</p>
-        <p>Para sermos 100% transparentes desde o início, fechamos a campanha em <strong>apenas duas etapas</strong>: a <strong>Etapa 1 (R$ 1.225,65)</strong> cobre a urgência imediata de hoje, e a <strong>Etapa 2 (teto fixo de R$ 860,00)</strong> ajuda com o ultrassom, exames e remédios da alta. Se o custo final passar disso, nós assumimos o restante e prestamos conta de todas as notas aqui.</p>
+        <p>Essa semana o Titi teve uma <strong>obstrução urinária grave com muitos microcálculos</strong> e precisou ser internado às pressas aqui em Ceará-Mirim. Com a ajuda incrível de vocês, já conseguimos bater a <strong>Etapa 1 (R$ 1.225,65)</strong> e ele já saiu da internação!</p>
+        <p>Como ele ainda fazia força pra urinar, a veterinária precisou fazer uma <strong>ultrassonografia</strong> e estender a medicação antes da alta, elevando a nota final da clínica para R$ 1.748,14. Agora estamos na <strong>Etapa 2 (teto fixo de R$ 860,00)</strong> para cobrir essa diferença da clínica junto com os remédios pós-alta e a ração urinária especial que ele vai precisar comer em casa.</p>
         
         <div class="gallery">
           <img src="foto2.png" alt="Titi e Ana Cecilia">
@@ -524,16 +540,16 @@
           <div>
             <div class="item-emoji">💊</div>
             <div class="item-title">Dose de Alívio</div>
-            <div class="item-desc">Contribui com analgésicos para tirar a dor dele</div>
+            <div class="item-desc">Contribui com os remédios pós-alta em casa</div>
           </div>
           <div class="item-price">R$ 10,00</div>
         </button>
 
-        <button class="item-card" onclick="openModal('🛡️', '1 Dose de Antibiótico', 'R$ 25,00')">
+        <button class="item-card" onclick="openModal('🥣', 'Potinho de Ração Urinária', 'R$ 25,00')">
           <div>
-            <div class="item-emoji">🛡️</div>
-            <div class="item-title">1 Dose de Antibiótico</div>
-            <div class="item-desc">Cobre uma aplicação real de Ceftriaxona ou Dipirona</div>
+            <div class="item-emoji">🥣</div>
+            <div class="item-title">Potinho de Ração Urinária</div>
+            <div class="item-desc">Ajuda na alimentação especial Struvite pra evitar recaída</div>
           </div>
           <div class="item-price">R$ 25,00</div>
         </button>
@@ -542,16 +558,16 @@
           <div>
             <div class="item-emoji">🩺</div>
             <div class="item-title">Combo Anti-inflamatório</div>
-            <div class="item-desc">Cobre as 2 doses de Meloxicam da internação</div>
+            <div class="item-desc">Cobre as doses de Meloxicam da internação</div>
           </div>
           <div class="item-price">R$ 50,00</div>
         </button>
 
-        <button class="item-card" onclick="openModal('🏥', 'Diária na Internação', 'R$ 100,00')">
+        <button class="item-card" onclick="openModal('🔍', 'Cota do Ultrassom', 'R$ 100,00')">
           <div>
-            <div class="item-emoji">🏥</div>
-            <div class="item-title">Diária na Internação</div>
-            <div class="item-desc">Cobre 1 dia inteiro de internamento intensivo</div>
+            <div class="item-emoji">🔍</div>
+            <div class="item-title">Cota do Ultrassom</div>
+            <div class="item-desc">Ajuda a custear o exame de imagem da bexiga</div>
           </div>
           <div class="item-price">R$ 100,00</div>
         </button>
@@ -570,34 +586,36 @@
     <!-- Prestação de Contas -->
     <section>
       <h2>Transparência e Orçamento</h2>
-      <p class="shop-intro">A campanha tem início, meio e fim definidos em duas etapas abaixo, sem novas metas depois disso.</p>
+      <p class="shop-intro">A campanha segue fechada nas duas etapas abaixo, mantendo o mesmo teto máximo desde o início.</p>
 
       <div class="receipt-box">
-        <div class="stage-title">📌 ETAPA 1 — Urgência e Internação (Nota fechada)</div>
+        <div class="stage-title">✅ Nota Final da Clínica (Etapa 1 + Acréscimos da Alta)</div>
         <div class="receipt-row"><span>Desobstrução urinária</span><span>R$ 300,00</span></div>
+        <div class="receipt-row"><span>Ultrassonografia</span><span>R$ 300,00</span></div>
         <div class="receipt-row"><span>Painel básico (Hemograma e função renal)</span><span>R$ 280,00</span></div>
+        <div class="receipt-row"><span>Internamento intensivo (2 diárias)</span><span>R$ 200,00</span></div>
         <div class="receipt-row"><span>Protetor da bexiga (Cistimicin 10)</span><span>R$ 155,65</span></div>
         <div class="receipt-row"><span>Consulta plantão de urgência</span><span>R$ 150,00</span></div>
-        <div class="receipt-row"><span>Diária de internamento intensivo</span><span>R$ 100,00</span></div>
+        <div class="receipt-row"><span>Antibiótico (4 doses Ceftriaxona)</span><span>R$ 100,00</span></div>
+        <div class="receipt-row"><span>Analgésico (4 doses Dipirona)</span><span>R$ 100,00</span></div>
         <div class="receipt-row"><span>Soroterapia</span><span>R$ 90,00</span></div>
-        <div class="receipt-row"><span>Antibiótico (2 doses Ceftriaxona)</span><span>R$ 50,00</span></div>
-        <div class="receipt-row"><span>Analgésico (2 doses Dipirona)</span><span>R$ 50,00</span></div>
         <div class="receipt-row"><span>Anti-inflamatório (2 doses Meloxicam)</span><span>R$ 50,00</span></div>
-        <div class="receipt-row subtotal"><span>Subtotal Etapa 1</span><span>R$ 1.225,65</span></div>
+        <div class="receipt-row"><span>Ração úmida Vet Nat Struvite (1 sachê)</span><span>R$ 22,48</span></div>
+        <div class="receipt-row"><span>Urinálise completa (com desconto)</span><span>R$ 0,01</span></div>
+        <div class="receipt-row subtotal"><span>Total fechado na clínica (24/11)</span><span>R$ 1.748,14</span></div>
 
         <div class="phase2-box">
-          <div style="font-weight: 800; margin-bottom: 4px; font-size: 0.92rem;">🔍 ETAPA 2 — Pós-alta e Exames (Teto fixo de R$ 860,00)</div>
-          <p>Caso as doações ultrapassem a Etapa 1, o excedente será usado até esse limite para ajudar com:</p>
+          <div style="font-weight: 800; margin-bottom: 4px; font-size: 0.92rem;">🔍 Como fica a Etapa 2 (Teto fixo de R$ 860,00)</div>
+          <p>Com os R$ 1.225,65 da Etapa 1 já alcançados, os R$ 860,00 da Etapa 2 cobrem exatamente o restante da nota e os cuidados em casa</p>
           <ul>
-            <li>Ultrassom abdominal (avaliação dos microcálculos)</li>
-            <li>Exames complementares de urina e sangue</li>
-            <li>Medicação prescrita para o tratamento em casa</li>
+            <li>R$ 522,49 para quitar o acréscimo da clínica (ultrassom, 2ª diária e medicações)</li>
+            <li>R$ 337,51 reservados para os medicamentos pós-alta e a ração urinária especial</li>
           </ul>
-          <p><strong>Compromisso de transparência:</strong> esse valor é o teto máximo da campanha. Se o tratamento final custar mais do que isso, nós arcamos com a diferença e publicamos todas as notas fiscais da clínica.</p>
+          <p>Seguimos com o mesmo teto máximo de R$ 2.085,65. Se os remédios e a ração passarem desse valor, nós assumimos a diferença por aqui.</p>
         </div>
 
         <div class="total-cap-box">
-          <span>Teto máximo total (Etapas 1 + 2)</span>
+          <span>Teto máximo total (Etapas 1 e 2)</span>
           <span>R$ 2.085,65</span>
         </div>
       </div>
@@ -605,7 +623,7 @@
 
     <footer>
       Feito com carinho pela família do Titi e do Tunico 🐾<br>
-      Conta exclusiva da campanha: Ana Cecilia Ramalho
+      Conta exclusiva da campanha em nome de Ana Cecilia Ramalho
     </footer>
   </main>
 
@@ -615,11 +633,11 @@
       <div class="modal-emoji" id="modalEmoji">💉</div>
       <h3 id="modalTitle">Seringa da Coragem</h3>
       <div class="modal-amount" id="modalAmount">R$ 2,00</div>
-      <p style="font-size: 0.88rem; color: var(--muted);">Copie a chave Pix abaixo e faça a transferência no app do seu banco:</p>
+      <p style="font-size: 0.88rem; color: var(--muted);">Copie a chave Pix abaixo e faça a transferência no app do seu banco</p>
       
       <div class="pix-box">
         <div class="pix-key" id="pixKeyText">cecianarm@gmail.com</div>
-        <div class="pix-owner">Titular: Ana Cecilia Ramalho</div>
+        <div class="pix-owner">Titular Ana Cecilia Ramalho</div>
       </div>
 
       <button class="copy-btn" id="copyBtn" onclick="copyPix()">Copiar Chave Pix</button>
@@ -653,7 +671,7 @@
         const rows = text.trim().split('\n');
 
         let raised = 0;
-        let goal = 1225.65;
+        let goal = 2085.65;
         let donors = 0;
 
         rows.forEach(row => {
@@ -667,12 +685,19 @@
         });
 
         const percent = Math.min(100, Math.round((raised / goal) * 100));
+        const remaining = Math.max(0, goal - raised);
 
         document.getElementById('raisedText').textContent = formatBRL(raised);
         document.getElementById('goalText').textContent = formatBRL(goal);
         document.getElementById('progressBar').style.width = percent + '%';
-        document.getElementById('percentText').textContent = percent + '% alcançado';
+        document.getElementById('percentText').textContent = percent + '% do teto total';
         document.getElementById('donorsText').textContent = donors + (donors === 1 ? ' apoio recebido' : ' apoios recebidos');
+        
+        if (remaining > 0) {
+          document.getElementById('remainingHint').innerHTML = 'Faltam <strong>' + formatBRL(remaining) + '</strong> para concluir a Etapa 2.';
+        } else {
+          document.getElementById('remainingHint').innerHTML = '🎉 <strong>Meta total concluída!</strong> Muito obrigada a cada pessoa que ajudou!';
+        }
       } catch (e) {
         console.log('Aguardando dados da planilha...', e);
       }
